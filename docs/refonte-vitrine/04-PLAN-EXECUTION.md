@@ -15,7 +15,7 @@ document. `02-PLAYBOOK.md` et `03-DA.md` seulement sur un point précis (ils son
 | Sujet | Décision | Source |
 |---|---|---|
 | Direction | **« Nuancier nocturne »** : structure, matière, mouvement « Apple » ; la couleur vive est celle du parfum regardé ; la marque signe en doré (sombre) / bordeaux (clair) | gérant, `03-DA.md` § 7 et décision du 21/10 |
-| Thèmes | **Clair et sombre**, `prefers-color-scheme` par défaut, bascule manuelle conservée | gérant |
+| Thèmes | **Clair et sombre**, `prefers-color-scheme` par défaut, bascule manuelle conservée (**amendé le 30/11/2026 : clair par défaut**, quel que soit le système) | gérant |
 | Héritage v3 | **Rien.** Aucun jeton, classe, composant, police, règle d'aspect repris. `app/globals.css`, `src/design/brand.ts`, `src/design/fonts.ts`, `src/components/**` sont **réécrits**, pas retouchés | gérant |
 | Actifs de marque | Logos et monogrammes de `public/branding/` conservés, proportions intactes : **doré sur sombre, bordeaux sur clair** (21/10/2026 ; avant : ivoire / noir) | gérant (« tu as nos logos » ; couleurs de marque le 21/10) |
 | Vocabulaire | Marque · Parfum · Ligne · Contenance · Catalogue. Jamais Maison, Galerie, Sillage. Boutons verbe + objet (« Commander sur Snapchat », « Écrire à Nuréa ») | Fable |

@@ -46,18 +46,14 @@ export const Hero: FC = () => {
   const sombre = sources("sombre");
   const clair = sources("clair");
 
-  for (const [props, theme] of [
-    [sombre, "dark"],
-    [clair, "light"],
-  ] as const) {
-    preload(props.portrait.src, { as: "image", imageSrcSet: props.portrait.srcSet, imageSizes: "100vw", media: `(prefers-color-scheme: ${theme}) and (max-width: 767px)`, fetchPriority: "high" });
-    preload(props.paysage.src, { as: "image", imageSrcSet: props.paysage.srcSet, imageSizes: "100vw", media: `(prefers-color-scheme: ${theme}) and ${LARGE}`, fetchPriority: "high" });
-  }
+  // Seule la lumière claire est annoncée : c'est le thème par défaut (ThemeProvider).
+  preload(clair.portrait.src, { as: "image", imageSrcSet: clair.portrait.srcSet, imageSizes: "100vw", media: "(max-width: 767px)", fetchPriority: "high" });
+  preload(clair.paysage.src, { as: "image", imageSrcSet: clair.paysage.srcSet, imageSizes: "100vw", media: LARGE, fetchPriority: "high" });
 
   return (
     <section aria-labelledby="accueil-titre" className="hero">
       <div className="hero-photo">
-        {/* Bascule de lumière en CSS (`.light` sur <html>), jamais `useTheme` : sans JavaScript, la nuit. */}
+        {/* Bascule de lumière en CSS (`.light` sur <html>), jamais `useTheme` : le HTML part en clair. */}
         <picture className="contents [.light_&]:hidden">
           <source media={LARGE} srcSet={sombre.paysage.srcSet} sizes="100vw" />
           {/* eslint-disable-next-line jsx-a11y/alt-text -- alt fourni par getImageProps */}

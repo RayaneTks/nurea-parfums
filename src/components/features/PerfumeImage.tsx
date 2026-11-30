@@ -12,8 +12,8 @@ interface PerfumeImageProps {
   sizes: string;
   priority?: boolean;
   /**
-   * Élément LCP d'une page qui a deux variantes (bandeau de l'accueil) : chaque variante est
-   * préchargée pour le seul thème du système, l'autre ne prend pas de débit (sans variante claire :
+   * Élément LCP d'une page qui a deux variantes (bandeau de l'accueil) : seule la variante claire
+   * (thème par défaut) est préchargée, la sombre ne prend pas de débit (sans variante claire :
    * comme `priority`). À ne pas cumuler avec `priority`.
    */
   preloadByTheme?: boolean;
@@ -25,8 +25,8 @@ interface PerfumeImageProps {
  * au ratio 2:3 : l'image le remplit.
  *
  * - `image` **est** la variante sombre ; `imageLight`, facultative, la remplace en thème clair.
- *   Bascule en CSS (`.light` sur <html>), jamais `useTheme` : sans JavaScript la page reste
- *   sombre et son visuel s'affiche ; rien ne clignote. `display: none` retire la variante masquée
+ *   Bascule en CSS (`.light` sur <html>), jamais `useTheme` : le HTML part en `.light`
+ *   (thème par défaut), le bon visuel s'affiche dès le serveur ; rien ne clignote. `display: none` retire la variante masquée
  *   de l'arbre d'accessibilité : un seul texte de remplacement annoncé.
  * - Petites largeurs : la vignette 640 × 960, choisie par `src/lib/images/loader.ts` selon `sizes`.
  * - Fichier introuvable : un aplat neutre et une légende, jamais l'icône d'image cassée.
@@ -59,24 +59,22 @@ export const PerfumeImage: FC<PerfumeImageProps> = ({ perfume, sizes, priority =
   /*
    * React précharge d'office toute image non paresseuse, sans tenir compte du thème : les deux
    * variantes partaient ensemble et se partageaient le débit. Ici, les deux images restent
-   * paresseuses (aucun préchargement automatique) et chacune est annoncée pour son thème ; la
-   * variante affichée est déjà en cache quand la mise en page la demande. Un thème choisi à la main
-   * contre celui du système perd seulement l'annonce.
+   * paresseuses (aucun préchargement automatique) et seule la claire, celle du thème par défaut, est
+   * annoncée ; elle est déjà en cache quand la mise en page la demande. Un visiteur qui a choisi le
+   * sombre perd seulement l'annonce.
    */
   if (preloadByTheme) {
-    for (const [src, media] of [[perfume.image, "(prefers-color-scheme: dark)"], [light, "(prefers-color-scheme: light)"]] as const) {
-      const { props } = getImageProps({ src, alt: "", fill: true, sizes });
-      preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, media, fetchPriority: "high" });
-    }
+    const { props } = getImageProps({ src: light, alt: "", fill: true, sizes });
+    preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "high" });
   }
 
-  // Seule la variante sombre est préchargée : c'est celle du rendu sans JavaScript.
+  // Seule la variante claire est préchargée : c'est celle du thème par défaut (ThemeProvider).
   return (
     <>
-      <Image src={perfume.image} alt={alt} priority={priority} {...common} className={cn("object-cover [.light_&]:hidden", className)} />
       {/* Image prioritaire (fiche ouverte) : l'autre variante se charge aussi tout de suite, masquée,
           pour que la bascule de thème la trouve prête. Dans les grilles elle reste paresseuse. */}
-      <Image src={light} alt={alt} loading={priority ? "eager" : undefined} {...common} className={cn("hidden object-cover [.light_&]:block", className)} />
+      <Image src={perfume.image} alt={alt} loading={priority ? "eager" : undefined} {...common} className={cn("object-cover [.light_&]:hidden", className)} />
+      <Image src={light} alt={alt} priority={priority} {...common} className={cn("hidden object-cover [.light_&]:block", className)} />
     </>
   );
 };

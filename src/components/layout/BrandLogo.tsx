@@ -24,24 +24,22 @@ const HEIGHT = 40;
  *
  * La bascule se fait en CSS, jamais par `useTheme` : le logo s'affiche dès le
  * rendu serveur. Le thème sombre est celui de `:root` ; seule la classe `.light`
- * posée sur `<html>` montre la variante claire — sans JavaScript, la page reste
- * sombre et garde un logo lisible.
+ * posée sur `<html>` montre la variante claire — le HTML part en `.light` (thème par
+ * défaut, `app/layout.tsx`).
  */
 const GOLD = "/branding/logos/nurea-logo-horizontal-dark.webp";
 const WINE = "/branding/logos/nurea-logo-horizontal-light.webp";
 
 /**
- * `priority` : chaque variante est annoncée pour le seul thème du système, sans priorité haute.
+ * `priority` : seule la variante claire (thème par défaut) est annoncée, sans priorité haute.
  * Préchargé d'office, le doré partait aussi en thème clair et disputait le débit au visuel du
  * premier bandeau de l'accueil (l'élément LCP). Les deux images restent paresseuses : React
  * n'en précharge aucune de lui-même.
  */
 export const BrandLogo: FC<BrandLogoProps> = ({ className, priority = false }) => {
   if (priority) {
-    for (const [src, media] of [[GOLD, "(prefers-color-scheme: dark)"], [WINE, "(prefers-color-scheme: light)"]] as const) {
-      const { props } = getImageProps({ src, alt: "", width: WIDTH, height: HEIGHT });
-      preload(props.src, { as: "image", imageSrcSet: props.srcSet, media });
-    }
+    const { props } = getImageProps({ src: WINE, alt: "", width: WIDTH, height: HEIGHT });
+    preload(props.src, { as: "image", imageSrcSet: props.srcSet });
   }
   return (
   <>

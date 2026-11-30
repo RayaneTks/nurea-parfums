@@ -11,9 +11,12 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   return (
     <NextThemesProvider
       attribute="class"
-      /* Thème du système ; sombre s'il ne dit rien (`:root` est sombre). */
-      defaultTheme="system"
-      enableSystem
+      /*
+       * Clair à la première visite, quel que soit le réglage du téléphone (gérant, 30/11/2026). Le choix
+       * fait au bouton est gardé (localStorage). Le HTML part déjà en `.light` (`app/layout.tsx`) : pas de flash sombre.
+       */
+      defaultTheme="light"
+      enableSystem={false}
       /*
        * Sans animation au changement de thème. Chaque carte anime sa couleur (160 ms, charte) : au
        * basculement, c'était plus de cent transitions simultanées, que les téléphones rendaient par

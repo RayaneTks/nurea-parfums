@@ -41,7 +41,7 @@ interfaces d'Apple ; rien ne doit faire « site généré ».
 Deux couches : primitifs (`--n-*`), puis jetons sémantiques. Un thème ne redéfinit **que** le
 sémantique. En CSS on écrit `oklch()` ; le hex sert à `brand.ts`.
 
-**Thèmes.** Clair et sombre, `prefers-color-scheme` par défaut (sombre si le système ne dit rien),
+**Thèmes.** Clair et sombre, **clair par défaut** quel que soit le réglage du téléphone (gérant, 30/11/2026 ; avant : `prefers-color-scheme`), le choix fait au bouton est gardé,
 bascule manuelle conservée.
 
 | Jeton | Sombre | Clair | Rôle |

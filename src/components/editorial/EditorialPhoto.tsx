@@ -29,31 +29,21 @@ const ALT: Record<EditorialPhotoName, string> = {
 export const EditorialPhoto: FC<{
   name: EditorialPhotoName;
   sizes: string;
-  /** Photo du haut de page (image LCP) : chaque lumière annoncée pour son seul thème, priorité haute. */
+  /** Photo du haut de page (image LCP) : la lumière claire (thème par défaut) annoncée, priorité haute. */
   priority?: boolean;
   className?: string;
   imgClassName?: string;
 }> = ({ name, sizes, priority = false, className, imgClassName }) => {
   if (priority) {
-    for (const [lumiere, theme] of [
-      ["sombre", "dark"],
-      ["clair", "light"],
-    ] as const) {
-      const { props } = getImageProps({
-        src: `/branding/editorial/${name}-${lumiere}.webp`,
-        alt: "",
-        width: 1024,
-        height: 1536,
-        sizes,
-      });
-      preload(props.src, {
-        as: "image",
-        imageSrcSet: props.srcSet,
-        imageSizes: sizes,
-        media: `(prefers-color-scheme: ${theme})`,
-        fetchPriority: "high",
-      });
-    }
+    // Seule la lumière claire est annoncée : c'est le thème par défaut (ThemeProvider).
+    const { props } = getImageProps({
+      src: `/branding/editorial/${name}-clair.webp`,
+      alt: "",
+      width: 1024,
+      height: 1536,
+      sizes,
+    });
+    preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: sizes, fetchPriority: "high" });
   }
   return (
     <div className={cn("overflow-hidden bg-surface-1", className)}>

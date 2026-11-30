@@ -141,7 +141,7 @@ Deux registres **disjoints**, jusque dans les feuilles de style :
 | | Vitrine (`brand`) | Gestion (`product`) |
 |---|---|---|
 | Routes | `app/(shop)/*` | `app/admin/*` (shell : groupe `app/admin/(gestion)`) |
-| Layout | `app/(shop)/layout.tsx` — `globals.css`, Fraunces + Figtree, thème du système (sombre s'il ne dit rien) | `app/admin/layout.tsx` — `globals.admin.css`, `-apple-system`, thème clair |
+| Layout | `app/(shop)/layout.tsx` — `globals.css`, Fraunces + Figtree, thème clair par défaut (gérant, 30/11/2026), bascule gardée | `app/admin/layout.tsx` — `globals.admin.css`, `-apple-system`, thème clair |
 | Composants | `src/components/*` | `src/features/*` + `src/ui/*` + `src/app-shell/*` |
 | Docs | `PRODUCT.md`, `DESIGN.md` (racine) | `docs/admin/PRODUCT.md`, `docs/admin/DESIGN.md`, `docs/refonte/*` |
 

@@ -23,10 +23,8 @@ import { brandFontClassName } from "@/design/fonts";
 import { VITRINE_ROOT_ID } from "@/lib/vitrineRoot";
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
-    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
-  ],
+  // Thème clair par défaut, quel que soit le système (ThemeProvider).
+  themeColor: THEME_COLOR.light,
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

@@ -25,7 +25,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="fr"
-      className={isAdminRoute ? "admin-route-root" : "dark"}
+      // Vitrine : clair dès le HTML (thème par défaut, gérant 30/11/2026) → aucun flash sombre avant le script de thème.
+      className={isAdminRoute ? "admin-route-root" : "light"}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
